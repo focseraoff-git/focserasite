@@ -131,16 +131,26 @@ function BrandArtwork({ item, index }: { item: Extract<PortfolioItem, { kind: "b
         </div>
       ) : null}
       {domain && !item.video && (
-        <a
-          href={item.href}
-          target="_blank"
-          rel="noreferrer"
-          className="portfolio-web-pill"
-          aria-label={`Open ${item.name} website`}
-        >
-          <span>{domain}</span>
-          <ArrowUpRight size={13} />
-        </a>
+        <>
+          <div className="portfolio-web-preview" aria-hidden="true">
+            <iframe
+              src={item.href}
+              title={`${item.name} live website preview`}
+              loading="lazy"
+              tabIndex={-1}
+            />
+          </div>
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noreferrer"
+            className="portfolio-web-pill"
+            aria-label={`Open ${item.name} website`}
+          >
+            <span>{domain}</span>
+            <ArrowUpRight size={13} />
+          </a>
+        </>
       )}
       <span className="portfolio-art-index">0{index + 1}</span>
     </div>
