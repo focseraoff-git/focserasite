@@ -100,6 +100,7 @@ const portfolioItems: PortfolioItem[] = [
 ];
 
 function BrandArtwork({ item, index }: { item: Extract<PortfolioItem, { kind: "brand" }>; index: number }) {
+  const domain = item.href ? item.href.replace(/^https?:\/\//, "").replace(/\/$/, "") : "";
   return (
     <div className={`portfolio-art portfolio-art--${item.art}${item.video ? " portfolio-art--reel" : " portfolio-art--landscape"}`}>
       {item.video && (
@@ -111,7 +112,7 @@ function BrandArtwork({ item, index }: { item: Extract<PortfolioItem, { kind: "b
           loop
           playsInline
           disablePictureInPicture
-          preload="auto"
+          preload="metadata"
           onPause={(e) => { e.currentTarget.play().catch(() => {}); }}
           onEnded={(e) => {
             e.currentTarget.currentTime = 0;
@@ -121,7 +122,7 @@ function BrandArtwork({ item, index }: { item: Extract<PortfolioItem, { kind: "b
         />
       )}
       {item.image ? (
-        <img src={item.image} alt={item.alt} loading="eager" />
+        <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
       ) : !item.video ? (
         <div className="portfolio-brandmark">
           {item.art === "bhoomera" && <span className="bhoomera-symbol" aria-hidden="true">B</span>}
@@ -129,15 +130,17 @@ function BrandArtwork({ item, index }: { item: Extract<PortfolioItem, { kind: "b
           {item.art === "bhoomera" && <small>HOMES THAT HOLD PROMISE</small>}
         </div>
       ) : null}
-      {item.href && !item.video && (
-        <div className="portfolio-web-preview" aria-hidden="true">
-          <iframe
-            src={item.href}
-            title={`${item.name} website preview`}
-            loading="eager"
-            tabIndex={-1}
-          />
-        </div>
+      {domain && !item.video && (
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noreferrer"
+          className="portfolio-web-pill"
+          aria-label={`Open ${item.name} website`}
+        >
+          <span>{domain}</span>
+          <ArrowUpRight size={13} />
+        </a>
       )}
       <span className="portfolio-art-index">0{index + 1}</span>
     </div>
@@ -177,7 +180,7 @@ function PortfolioCard({ item, index }: { item: PortfolioItem; index: number }) 
           loop
           playsInline
           disablePictureInPicture
-          preload="auto"
+          preload="metadata"
           onPause={(e) => { e.currentTarget.play().catch(() => {}); }}
           onEnded={(e) => {
             e.currentTarget.currentTime = 0;
@@ -190,7 +193,8 @@ function PortfolioCard({ item, index }: { item: PortfolioItem; index: number }) 
           <img
             src={item.image}
             alt={item.name}
-            loading="eager"
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={(e) => {
               const img = e.currentTarget;
