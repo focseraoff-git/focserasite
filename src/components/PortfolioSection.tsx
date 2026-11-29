@@ -113,11 +113,6 @@ function BrandArtwork({ item, index }: { item: Extract<PortfolioItem, { kind: "b
           playsInline
           disablePictureInPicture
           preload="metadata"
-          onPause={(e) => { e.currentTarget.play().catch(() => {}); }}
-          onEnded={(e) => {
-            e.currentTarget.currentTime = 0;
-            e.currentTarget.play().catch(() => {});
-          }}
           aria-label={`${item.name} social media reel`}
         />
       )}
@@ -131,26 +126,16 @@ function BrandArtwork({ item, index }: { item: Extract<PortfolioItem, { kind: "b
         </div>
       ) : null}
       {domain && !item.video && (
-        <>
-          <div className="portfolio-web-preview" aria-hidden="true">
-            <iframe
-              src={item.href}
-              title={`${item.name} live website preview`}
-              loading="lazy"
-              tabIndex={-1}
-            />
-          </div>
-          <a
-            href={item.href}
-            target="_blank"
-            rel="noreferrer"
-            className="portfolio-web-pill"
-            aria-label={`Open ${item.name} website`}
-          >
-            <span>{domain}</span>
-            <ArrowUpRight size={13} />
-          </a>
-        </>
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noreferrer"
+          className="portfolio-web-pill"
+          aria-label={`Open ${item.name} website`}
+        >
+          <span>{domain}</span>
+          <ArrowUpRight size={13} />
+        </a>
       )}
       <span className="portfolio-art-index">0{index + 1}</span>
     </div>
@@ -191,11 +176,6 @@ function PortfolioCard({ item, index }: { item: PortfolioItem; index: number }) 
           playsInline
           disablePictureInPicture
           preload="metadata"
-          onPause={(e) => { e.currentTarget.play().catch(() => {}); }}
-          onEnded={(e) => {
-            e.currentTarget.currentTime = 0;
-            e.currentTarget.play().catch(() => {});
-          }}
           aria-label={`${item.name} film`}
         />
       ) : item.image ? (
@@ -232,6 +212,7 @@ function PortfolioCard({ item, index }: { item: PortfolioItem; index: number }) 
 }
 
 export default function PortfolioSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const groupRef = useRef<HTMLDivElement | null>(null);
   const hoverDirRef = useRef<-1 | 0 | 1>(0);
@@ -240,9 +221,10 @@ export default function PortfolioSection() {
   const impulseRef = useRef(0);
 
   useEffect(() => {
+    const section = sectionRef.current;
     const track = trackRef.current;
     const group = groupRef.current;
-    if (!track || !group) return;
+    if (!section || !track || !group) return;
 
     const updateHalfWidth = () => {
       halfWidthRef.current = group.getBoundingClientRect().width;
@@ -252,12 +234,14 @@ export default function PortfolioSection() {
     const ro = new ResizeObserver(updateHalfWidth);
     ro.observe(group);
 
-    const videos = Array.from(track.querySelectorAll("video"));
-    videos.forEach((video) => {
-      video.muted = true;
-      video.loop = true;
-      video.play().catch(() => {});
-    });
+    let isVisible = true;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+      },
+      { rootMargin: "200px 0px" }
+    );
+    io.observe(section);
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -268,7 +252,7 @@ export default function PortfolioSection() {
       lastTime = now;
 
       const half = halfWidthRef.current;
-      if (half > 0) {
+      if (isVisible && !document.hidden && half > 0) {
         const dir = hoverDirRef.current;
         const targetVelocity = dir === 0 ? 55 : dir * 420;
         velocity += (targetVelocity - velocity) * Math.min(1, dt * 10);
@@ -297,6 +281,7 @@ export default function PortfolioSection() {
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      io.disconnect();
     };
   }, []);
 
@@ -305,7 +290,7 @@ export default function PortfolioSection() {
   };
 
   return (
-    <section className="portfolio-showcase" aria-labelledby="portfolio-title">
+    <section ref={sectionRef} className="portfolio-showcase" aria-labelledby="portfolio-title">
       <div className="p-container">
         <div className="portfolio-heading">
           <div>
