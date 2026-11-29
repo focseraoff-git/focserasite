@@ -171,7 +171,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  mix-blend-mode: multiply;
+  object-position: top center;
 }
 
 .portfolio-art--meenakshi {
@@ -182,11 +182,18 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  mix-blend-mode: multiply;
+  object-position: top center;
 }
 
 .portfolio-art--bhoomera {
   background: #d8e4d9;
+}
+
+.portfolio-art--bhoomera img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .portfolio-brandmark {
@@ -402,7 +409,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  mix-blend-mode: multiply;
+  object-position: top center;
 }
 
 .portfolio-art--meenakshi {
@@ -413,11 +420,18 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  mix-blend-mode: multiply;
+  object-position: top center;
 }
 
 .portfolio-art--bhoomera {
   background: #d8e4d9;
+}
+
+.portfolio-art--bhoomera img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .portfolio-brandmark {
