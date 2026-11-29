@@ -1,0 +1,73 @@
+/* Interiors owns its dark palette; legacy light-page overrides must not enter it. */
+.premium-site .interiors-page {
+  --p-ink: #f8fafc;
+  --p-muted: #aab5c5;
+  --p-line: #ffffff26;
+  --p-blue: #90baff;
+  --p-soft: #111b2e;
+  background: #020202;
+  color: #f8fafc;
+}
+.premium-site .interiors-page .p-service-hero {
+  width: 100%;
+  max-width: 1240px;
+  padding: 64px 0;
+  gap: clamp(28px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+.premium-site .interiors-page .p-service-hero > * { min-width: 0; }
+.premium-site .interiors-page .p-service-hero h1 {
+  color: #f8fafc;
+  font-size: clamp(38px, 4.4vw, 66px);
+  overflow-wrap: break-word;
+}
+.premium-site .interiors-page .p-service-visual {
+  height: clamp(300px, 38vw, 500px);
+}
+.premium-site .interiors-page .p-service-visual figcaption { color: #fff; }
+.premium-site .interiors-page .p-button {
+  background: #1556a0;
+  color: #fff;
+}
+.premium-site .interiors-page .p-service-hero .p-actions { flex-wrap: wrap; }
+.premium-site .interiors-page #quote-generator {
+  width: 100%;
+  max-width: 1144px;
+  margin-inline: auto;
+  scroll-margin-top: 105px;
+}
+.premium-site .interiors-page :is(input, textarea, select) {
+  color: #f8fafc;
+  color-scheme: dark;
+}
+.premium-site .interiors-page :is(input, textarea)::placeholder { color: #94a3b8; }
+.premium-site .interiors-page .text-gold { color: #fb923c; }
+.premium-site .interiors-page .bg-gold { background: #fb923c; }
+.premium-site .interiors-page .border-gold { border-color: #fb923c; }
+.premium-site .interiors-page .glass-card {
+  background: #ffffff08;
+  backdrop-filter: blur(20px);
+  border: 1px solid #ffffff14;
+}
+.premium-site .interiors-page .glass-card:hover {
+  background: #ffffff0f;
+  border-color: #fb923c4d;
+}
+.premium-site .interiors-page .interiors-map-loading {
+  padding: 24px;
+  background: #111b2e;
+  color: #f8fafc;
+  border-radius: 16px;
+}
+@media (max-width: 767px) {
+  .premium-site .interiors-page .p-service-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 32px 0 40px;
+    gap: 28px;
+  }
+  .premium-site .interiors-page .p-service-hero h1 { font-size: clamp(34px, 9vw, 48px); }
+  .premium-site .interiors-page .p-service-visual { height: 320px; }
+  .premium-site .interiors-page #quote-generator > div { border-radius: 24px; padding-block: 28px; }
+  .premium-site .interiors-page #quote-generator .grid { gap: 16px; }
+  .premium-site .interiors-page #quote-generator button { max-width: 100%; white-space: normal; }
+}

@@ -31,7 +31,7 @@ export const PartnerModal: React.FC<PartnerModalProps> = ({
       `• Program of Interest: ${program}\n\n` +
       `Please get in touch with curriculum & pricing details.`
     );
-    window.open(`https://wa.me/919515802954?text=${encodedText}`, '_blank');
+    window.open(`https://wa.me/919515803954?text=${encodedText}`, '_blank');
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
@@ -43,7 +43,7 @@ export const PartnerModal: React.FC<PartnerModalProps> = ({
     const text = encodeURIComponent(
       "Hi Focsera! I'm interested in Beyond by Focsera education programs, workshops, and school partnerships. Can you share more details?"
     );
-    window.open(`https://wa.me/919515802954?text=${text}`, '_blank');
+    window.open(`https://wa.me/919515803954?text=${text}`, '_blank');
   };
 
   if (!isOpen) return null;
@@ -188,13 +188,6 @@ export const PartnerModal: React.FC<PartnerModalProps> = ({
               </div>
 
               <div className="pt-3 border-t border-[#35102F]/15 flex items-center justify-between text-xs text-[#35102F]/75">
-                <a
-                  href="/images/Focsera_School_Pitch.pdf"
-                  download
-                  className="inline-flex items-center gap-1.5 font-bold text-[#35102F] hover:underline"
-                >
-                  <FileDown className="w-3.5 h-3.5 text-[#35102F]" /> Download Pitch PDF
-                </a>
                 <a
                   href="tel:+919515803954"
                   className="inline-flex items-center gap-1.5 font-bold text-[#35102F] hover:underline"

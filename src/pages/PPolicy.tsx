@@ -177,7 +177,7 @@ const PrivacyPolicyPage: React.FC = () => {
             <p><strong>Designation:</strong> Grievance Officer</p>
             <p><strong>Company:</strong> LAGISHETTY UDAY KUMAR</p>
             <p className="mt-2">
-              <strong>Contact:</strong> contact@focsera.in
+              <strong>Contact:</strong> info.focsera@gmail.com
             </p>
             <p>
               <strong>Office Hours:</strong> Monday – Friday (9:00 AM – 6:00 PM)

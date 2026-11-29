@@ -24,6 +24,8 @@ export interface ReviewItem {
 }
 
 export interface CategoryDetails {
+  created_at?: string;
+  updated_at?: string;
   id?: string;
   package_id?: string;
   partner_id?: string;

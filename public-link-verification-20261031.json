@@ -1,0 +1,26 @@
+[
+  {
+    "path": "/package/web-006",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "title": "Advanced App | Focsera"
+  },
+  {
+    "path": "/service/af6d0f93-b67c-4d4d-8207-d69da0236331",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "title": "Kiran Bose &amp; Team | Focsera"
+  },
+  {
+    "path": "/package/not-a-real-service",
+    "status": 404,
+    "contentType": "text/html; charset=utf-8",
+    "title": "Service unavailable | Focsera"
+  },
+  {
+    "path": "/.well-known/assetlinks.json",
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "signingMatches": true
+  }
+]

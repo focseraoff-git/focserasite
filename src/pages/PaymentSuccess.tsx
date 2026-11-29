@@ -310,7 +310,7 @@ export default function PaymentSuccess() {
                 </button>
 
                 <p className="text-xs text-gray-400">
-                  Questions? <a href="mailto:support@focsera.in" className="font-medium text-gray-600 hover:text-emerald-600 underline decoration-gray-300 underline-offset-2">support@focsera.in</a>
+                  Questions? <a href="mailto:info.focsera@gmail.com" className="font-medium text-gray-600 hover:text-emerald-600 underline decoration-gray-300 underline-offset-2">info.focsera@gmail.com</a>
                 </p>
               </motion.div>
 

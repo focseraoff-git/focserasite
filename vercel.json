@@ -1,12 +1,224 @@
 {
   "rewrites": [
     {
-      "source": "/divisions/skill/(.*)",
-      "destination": "/divisions/skill/index.html"
+      "source": "/package/:id",
+      "destination": "/api/public-service?kind=package&id=:id"
     },
     {
-      "source": "/(.*)",
-      "destination": "/"
+      "source": "/service/:id",
+      "destination": "/api/public-service?kind=service&id=:id"
+    },
+    {
+      "source": "/mission",
+      "destination": "/app"
+    },
+    {
+      "source": "/pilo",
+      "destination": "/app"
+    },
+    {
+      "source": "/journey",
+      "destination": "/app"
+    },
+    {
+      "source": "/promptx",
+      "destination": "/app"
+    },
+    {
+      "source": "/ai-workshop",
+      "destination": "/app"
+    },
+    {
+      "source": "/terms-of-use",
+      "destination": "/app"
+    },
+    {
+      "source": "/refund-cancellation-policy",
+      "destination": "/app"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/app"
+    },
+    {
+      "source": "/beyond",
+      "destination": "/app"
+    },
+    {
+      "source": "/login",
+      "destination": "/app"
+    },
+    {
+      "source": "/account",
+      "destination": "/app"
+    },
+    {
+      "source": "/booking",
+      "destination": "/app"
+    },
+    {
+      "source": "/booking/review",
+      "destination": "/app"
+    },
+    {
+      "source": "/payment-success",
+      "destination": "/app"
+    },
+    {
+      "source": "/arenax",
+      "destination": "/app"
+    },
+    {
+      "source": "/arenax/games",
+      "destination": "/app"
+    },
+    {
+      "source": "/arenax/about",
+      "destination": "/app"
+    },
+    {
+      "source": "/arenax/schedule",
+      "destination": "/app"
+    },
+    {
+      "source": "/arenax/register",
+      "destination": "/app"
+    },
+    {
+      "source": "/arenax/volunteers",
+      "destination": "/app"
+    },
+    {
+      "source": "/arenax/contact",
+      "destination": "/app"
+    },
+    {
+      "source": "/arenax/admin",
+      "destination": "/app"
+    },
+    {
+      "source": "/arenax/admin/scan",
+      "destination": "/app"
+    },
+    {
+      "source": "/arenax/admin/reports",
+      "destination": "/app"
+    },
+    {
+      "source": "/gallery/:eventSlug",
+      "destination": "/app"
+    },
+    {
+      "source": "/verify/:userId",
+      "destination": "/app"
+    },
+    {
+      "source": "/arenax/games/:gameId",
+      "destination": "/app"
     }
-  ]
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "focsera.in"
+        }
+      ],
+      "destination": "https://www.focsera.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/labs",
+      "destination": "/beyond",
+      "permanent": true
+    },
+    {
+      "source": "/product-services",
+      "destination": "/pilo",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/account/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/booking/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/login",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/payment-success",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/verify/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/arenax/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/app",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/assetlinks.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ],
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false
 }

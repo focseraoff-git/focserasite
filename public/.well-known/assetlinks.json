@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.focsera.focsera",
+      "sha256_cert_fingerprints": [
+        "48:A0:14:31:AB:4E:49:64:2D:FC:57:9D:A0:BD:B7:52:50:F1:F0:6D:6F:12:7C:E8:96:2A:BA:5A:43:B1:B0:08"
+      ]
+    }
+  }
+]

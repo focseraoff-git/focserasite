@@ -1893,3 +1893,12 @@
 .premium-site.p-route-arenax .p-service-visual:after {
   background: linear-gradient(transparent 45%, #122d50e8);
 }
+.premium-site .p-home-faq-list { max-width: 900px; margin: 32px auto; }
+.premium-site .p-home-faq-item { border-bottom: 1px solid var(--p-line); padding: 20px 0; }
+.premium-site .p-home-faq-item summary { cursor: pointer; font-size: 17px; font-weight: 600; padding: 8px 0; }
+.premium-site .p-home-faq-item p { padding: 14px 0 6px; line-height: 1.8; }
+.premium-site .p-faq-contact { margin-top: 24px; }
+.premium-site .p-faq-contact a { color: var(--p-blue); text-decoration: underline; }
+.premium-site .p-booking-details { background: #fff; color: #14243a; }
+.premium-site .p-booking-details h3 { font-size: 21px; margin-bottom: 16px; }
+.premium-site .p-booking-details .p-grid-3 > article { padding: 24px; border: 1px solid #e1e6ec; border-radius: 16px; }

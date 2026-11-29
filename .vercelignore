@@ -1,0 +1,10 @@
+.git
+node_modules
+.vercel
+.env
+.env.*
+env
+*.log
+src/components/PROMPTXfinale.mp4
+dist
+dist-ssr

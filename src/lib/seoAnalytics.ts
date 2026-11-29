@@ -2,6 +2,8 @@
 // Lightweight analytics event dispatcher for SEO landing pages
 
 type EventName =
+  | 'enquiry_click'
+  | 'enquiry_submitted'
   | 'app_cta_click'
   | 'book_now_click'
   | 'whatsapp_click'
@@ -82,4 +84,11 @@ export function trackScrollDepth(percentage: number, slug: string) {
     event: 'scroll_depth',
     properties: { percentage, slug, timestamp: Date.now() },
   });
+}
+
+export function trackEnquiryClick(channel: 'email' | 'phone' | 'whatsapp' | 'contact_page', page: string) {
+  dispatch({ event: 'enquiry_click', properties: { channel, page } });
+}
+export function trackEnquirySubmitted() {
+  dispatch({ event: 'enquiry_submitted', properties: { source: 'contact_page' } });
 }

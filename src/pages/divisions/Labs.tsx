@@ -4,7 +4,7 @@ import {
   GraduationCap, Bot, Cpu, Lightbulb, Presentation, Wrench,
   ShieldCheck, Star, Users, Award, BookOpen, Headphones
 } from 'lucide-react';
-import videoBg from '../../components/PROMPTXfinale.mp4';
+const videoBg = '/videos/promptx-background.mp4';
 
 const labsData: ServicePageData = {
   heroTag: 'Focsera Learn',
@@ -136,8 +136,8 @@ const labsData: ServicePageData = {
 
   ctaTitle: 'Ready to transform your school?',
   ctaDescription: 'Get a customized education program proposal for your institution. Includes AI workshops, lab setup, and teacher training.',
-  pdfPath: '/images/Focsera_School_Pitch.pdf',
-  pdfLabel: 'Download School Pitch',
+
+
   whatsappMessage: 'Hi Focsera! I\'m from a school/institution and interested in your AI workshops and lab programs. Can you share more details?',
 };
 

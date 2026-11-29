@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { load } from "@cashfreepayments/cashfree-js";
 import { motion, useScroll, useTransform } from 'framer-motion';
-import videoBg from '../components/PROMPTXfinale.mp4';
+import PromptXBackgroundVideo from '../components/PromptXBackgroundVideo';
 
 // --- SVG Icon Components ---
 const IconCheckCircle = ({ className = "w-6 h-6" }) => (
@@ -350,14 +350,7 @@ export default function PromptXLight() {
             }}
             className="absolute inset-0 overflow-hidden z-0 pointer-events-none origin-top bg-gradient-to-br from-[#0B1D40] via-[#0a1628] to-[#061024]"
           >
-            <video
-              src={videoBg}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="absolute inset-0 w-full h-full object-cover opacity-[0.4]"
-            />
+            <PromptXBackgroundVideo />
             {/* Ambient Dark/Glow Overlay for readability */}
             <div className="absolute inset-0 bg-[#02040a]/40 backdrop-blur-[0.5px]" />
           </motion.div>

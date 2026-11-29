@@ -166,7 +166,7 @@ const defaultGallery: MediaItem[] = [
   {
     title: "The Beginning",
     caption: "First Steps",
-    mediaId: "/images/journey/IMG_0566.png",
+    mediaId: "/images/journey/IMG_0566.webp",
     type: "image",
     aspectRatio: "16:9",
   },
@@ -221,14 +221,14 @@ const defaultGallery: MediaItem[] = [
   {
     title: "Celebration",
     caption: "The Event",
-    mediaId: "/images/journey/IMG_0575.png",
+    mediaId: "/images/journey/IMG_0575.webp",
     type: "image",
     aspectRatio: "16:9",
   },
   {
     title: "Memories",
     caption: "Captured Moments",
-    mediaId: "/images/journey/IMG_0578.png",
+    mediaId: "/images/journey/IMG_0578.webp",
     type: "image",
     aspectRatio: "16:9",
   },
@@ -245,7 +245,7 @@ const defaultGallery: MediaItem[] = [
   {
     title: "Legacy",
     caption: "Timeless",
-    mediaId: "/images/journey/IMG_05959_.png",
+    mediaId: "/images/journey/IMG_05959_.webp",
     type: "image",
     aspectRatio: "16:9",
   },

@@ -9,16 +9,16 @@ const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const createSupabaseClient = () => {
   return createClient<Database>(supabaseUrl, supabaseKey, {
     auth: {
-      storage: localStorage,
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true,
+      storage: typeof window !== 'undefined' ? window.localStorage : undefined,
+      persistSession: typeof window !== 'undefined',
+      autoRefreshToken: typeof window !== 'undefined',
+      detectSessionInUrl: typeof window !== 'undefined',
     },
   });
 };
 
-// @ts-ignore
-export const supabase = (window.supabase as ReturnType<typeof createClient<Database>>) || createSupabaseClient();
-
-// @ts-ignore
-if (!window.supabase) window.supabase = supabase;
+const browser = typeof window !== 'undefined'
+  ? window as Window & { supabase?: ReturnType<typeof createClient<Database>> }
+  : undefined;
+export const supabase = browser?.supabase || createSupabaseClient();
+if (browser && !browser.supabase) browser.supabase = supabase;

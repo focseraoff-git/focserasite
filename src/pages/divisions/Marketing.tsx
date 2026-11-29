@@ -102,8 +102,8 @@ const marketingData: ServicePageData = {
 
   ctaTitle: 'Ready to grow your brand?',
   ctaDescription: 'Get a free brand audit and custom marketing proposal. No commitments — just actionable insights for your growth.',
-  pdfPath: '/images/Marketing_Packages_Proposal.pdf',
-  pdfLabel: 'Download Marketing Brochure',
+
+
   whatsappMessage: 'Hi Focsera! I\'m interested in your marketing services. Can you share more details about your packages?',
 };
 

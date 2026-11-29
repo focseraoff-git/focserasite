@@ -1,18 +1,24 @@
+import PublicAnalytics from './components/PublicAnalytics';
+import ServiceBookingDetails from './components/ServiceBookingDetails';
 // src/App.tsx
-import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import React, { Suspense } from 'react';
+import RouteMetadata from './components/RouteMetadata';
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import './design/premium.css';
 import './design/grand.css';
 import './design/mobile.css';
+import './design/interiors.css';
 import CustomCursor from './components/CustomCursor';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
-import About from './pages/About';
-import Mission from './pages/Mission';
-import Contact from './pages/Contact';
+const FAQ = React.lazy(() => import('./pages/FAQ'));
+const Download = React.lazy(() => import('./pages/Download'));
+const About = React.lazy(() => import('./pages/About'));
+const Mission = React.lazy(() => import('./pages/Mission'));
+const Contact = React.lazy(() => import('./pages/Contact'));
 const Studios = React.lazy(() => import('./pages/divisions/Studios'));
 const Media = React.lazy(() => import('./pages/divisions/Media'));
 const Events = React.lazy(() => import('./pages/divisions/Events'));
@@ -25,23 +31,23 @@ const Marketing = React.lazy(() => import('./pages/divisions/Marketing'));
 const SeoRoutes = React.lazy(() => import('./pages/seo/SeoRoutes'));
 
 
-import Terms from './pages/Terms';
-import Privacy from './pages/Privacy';
-import ArenaXAppRoutes from './pages/ArenaX/App';
-import RefundPolicyPage from './pages/Refund';
-import TermsOfUsePage from './pages/TUse';
-import PaymentSuccess from './pages/PaymentSuccess';
+const Terms = React.lazy(() => import('./pages/Terms'));
+const Privacy = React.lazy(() => import('./pages/Privacy'));
+const ArenaXAppRoutes = React.lazy(() => import('./pages/ArenaX/App'));
+const RefundPolicyPage = React.lazy(() => import('./pages/Refund'));
+const TermsOfUsePage = React.lazy(() => import('./pages/TUse'));
+const PaymentSuccess = React.lazy(() => import('./pages/PaymentSuccess'));
 
-import Journey from './pages/journey';
-import Gallery from './pages/Gallery';
-import Login from './pages/Login';
-import Account from './pages/Account';
-import PromptX from './pages/PromptX';
-import VerifyPage from "./pages/VerifyPage";
-import RefundCancellationPolicyPage from './pages/RPolicy';
-import PrivacyPolicyPage from './pages/PPolicy';
-import PackageBooking from './pages/PackageBooking';
-import BookingReview from './pages/BookingReview';
+const Journey = React.lazy(() => import('./pages/journey'));
+const Gallery = React.lazy(() => import('./pages/Gallery'));
+const Login = React.lazy(() => import('./pages/Login'));
+const Account = React.lazy(() => import('./pages/Account'));
+const PromptX = React.lazy(() => import('./pages/PromptX'));
+const VerifyPage = React.lazy(() => import('./pages/VerifyPage'));
+const RefundCancellationPolicyPage = React.lazy(() => import('./pages/RPolicy'));
+const PrivacyPolicyPage = React.lazy(() => import('./pages/PPolicy'));
+const PackageBooking = React.lazy(() => import('./pages/PackageBooking'));
+const BookingReview = React.lazy(() => import('./pages/BookingReview'));
 
 function AppInner() {
   const location = useLocation();
@@ -61,16 +67,18 @@ function AppInner() {
   );
 
   const isBeyond = /^\/(beyond|labs)(\/|$)/.test(location.pathname);
-  const customPages = ['/', '/about', '/mission', '/studios', '/events', '/web', '/marketing', '/pilo'];
+  const customPages = ['/', '/about', '/mission', '/studios', '/events', '/web', '/marketing', '/pilo', '/interiors'];
   return (
     <div id="top" className={isBeyond ? 'min-h-screen' : `premium-site min-h-screen p-route-${location.pathname.split('/')[1] || 'home'}`}>
       {!isBeyond && <a href="#page-content" className="p-skip-link">Skip to content</a>}
       {isBeyond && <CustomCursor />}
       <ScrollToTop />
+      <RouteMetadata />
+      <PublicAnalytics />
       {/* Hide global navbar on ArenaX + Beyond by Focsera */}
       {!shouldHideLayout && <Navbar />}
 
-      <div id="page-content" tabIndex={-1} className={!isBeyond && !customPages.includes(location.pathname) ? `premium-legacy ${/^\/(terms|privacy|refund|terms-of-use)/.test(location.pathname) ? 'p-legal' : ''} ${['/interiors','/media','/product-services','/journey','/promptx','/ai-workshop'].includes(location.pathname) ? 'p-light-experience' : ''}` : undefined}>
+      <div id="page-content" tabIndex={-1} className={!isBeyond && !customPages.includes(location.pathname) ? `premium-legacy ${/^\/(terms|privacy|refund|terms-of-use)/.test(location.pathname) ? 'p-legal' : ''} ${['/media','/product-services','/journey','/promptx','/ai-workshop'].includes(location.pathname) ? 'p-light-experience' : ''}` : undefined}>
       <Suspense
         fallback={
           <div className="min-h-screen flex items-center justify-center text-xl font-semibold text-gray-500">
@@ -80,6 +88,8 @@ function AppInner() {
       >
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/download" element={<Download />} />
           <Route path="/about" element={<About />} />
           <Route path="/mission" element={<Mission />} />
           <Route path="/contact" element={<Contact />} />
@@ -116,12 +126,13 @@ function AppInner() {
           <Route path="/*" element={<SeoRoutes />} />
         </Routes>
       </Suspense>
+      <ServiceBookingDetails />
       </div>
 
       {/* Floating Action Button: WhatsApp for Beyond (/beyond & /labs), App Download for all other pages */}
       {location.pathname === '/beyond' || location.pathname.startsWith('/beyond') || location.pathname === '/labs' || location.pathname.startsWith('/labs') ? (
         <a
-          href="https://wa.me/919515802954?text=Hi%20Focsera!%20I'm%20interested%20in%20Beyond%20by%20Focsera%20education%20programs,%20workshops,%20and%20school%20partnerships."
+          href="https://wa.me/919515803954?text=Hi%20Focsera!%20I'm%20interested%20in%20Beyond%20by%20Focsera%20education%20programs,%20workshops,%20and%20school%20partnerships."
           target="_blank"
           rel="noopener noreferrer"
           className="fixed bottom-6 right-6 z-[110] flex items-center justify-center w-14 h-14 bg-[#C7EB49] hover:bg-[#bfe638] text-[#35102F] rounded-full shadow-[0_4px_20px_rgba(53,16,47,0.35)] border-2 border-[#35102F] transition-all duration-300 hover:scale-110 active:scale-95 group"

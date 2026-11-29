@@ -149,8 +149,8 @@ const eventsData: ServicePageData = {
 
   ctaTitle: 'Ready to plan your celebration?',
   ctaDescription: 'Share your event details and get a personalized quotation within 24 hours. No commitments, no hidden costs.',
-  pdfPath: '/images/Focsera_Events_Birthday_Packages (1).pdf',
-  pdfLabel: 'Download Events Brochure',
+
+
   whatsappMessage: 'Hi Focsera! I\'d like to plan an event. Can you share more details about your celebration packages?',
 };
 

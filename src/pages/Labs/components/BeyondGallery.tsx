@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Play, Pause, Volume2, VolumeX, Maximize2, Film, Sparkles, Terminal, Trophy, Award, CheckCircle2, ArrowRight } from 'lucide-react';
-import videoSrc from '../../../components/PROMPTXfinale.mp4';
+const videoSrc = '/videos/promptx-background.mp4';
 import { DoodleSparkle } from './BeyondDoodles';
 
 interface BeyondGalleryProps {
@@ -84,6 +84,7 @@ export const BeyondGallery: React.FC<BeyondGalleryProps> = ({ onEnquireProgram }
                   <video
                     ref={videoRef}
                     src={videoSrc}
+                    preload="none"
                     playsInline
                     loop
                     muted={isMuted}
@@ -232,14 +233,6 @@ export const BeyondGallery: React.FC<BeyondGalleryProps> = ({ onEnquireProgram }
                   <span>Book PromptX for Your School</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-
-                <a
-                  href="/images/Focsera_School_Pitch.pdf"
-                  download
-                  className="w-full sm:w-auto px-6 py-3.5 bg-white text-[#35102F] font-bold text-xs uppercase tracking-wider rounded-2xl border-2 border-[#35102F] text-center hover:bg-[#EDE2FA] transition-colors"
-                >
-                  Download Pitch PDF ↗
-                </a>
               </div>
             </div>
 

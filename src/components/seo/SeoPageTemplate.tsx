@@ -2,7 +2,6 @@
 // Master template for all SEO landing pages.
 // Replaces 553 individual generated .tsx files with one reusable component.
 
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle, BookOpen, Layers } from "lucide-react";
 import type { PageData } from "./types";
@@ -24,71 +23,6 @@ interface Props {
 }
 
 export default function SeoPageTemplate({ data }: Props) {
-  // ── SEO Head Management ──
-  useEffect(() => {
-    // Title
-    document.title = data.seoTitle;
-
-    // Meta description
-    setMeta("description", data.seoDescription);
-
-    // Canonical
-    setLink("canonical", `https://focsera.in/${data.slug}`);
-
-    // Open Graph
-    setMetaProperty("og:title", data.seoTitle);
-    setMetaProperty("og:description", data.seoDescription);
-    setMetaProperty("og:url", `https://focsera.in/${data.slug}`);
-    setMetaProperty("og:type", "website");
-    if (data.thumbnail) {
-      setMetaProperty("og:image", data.thumbnail);
-    }
-    setMetaProperty("og:site_name", "Focsera");
-    setMetaProperty("og:locale", "en_IN");
-
-    // Schema JSON-LD
-    const existingScript = document.getElementById("focsera-seo-ld-json");
-    if (existingScript) existingScript.remove();
-
-    const script = document.createElement("script");
-    script.id = "focsera-seo-ld-json";
-    script.type = "application/ld+json";
-    script.text = JSON.stringify(data.schemaData);
-    document.head.appendChild(script);
-
-    // FAQ Schema (if FAQs exist)
-    const existingFaqScript = document.getElementById("focsera-faq-ld-json");
-    if (existingFaqScript) existingFaqScript.remove();
-
-    if (data.faqsList && data.faqsList.length > 0) {
-      const faqSchema = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: data.faqsList.slice(0, 10).map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
-      };
-      const faqScript = document.createElement("script");
-      faqScript.id = "focsera-faq-ld-json";
-      faqScript.type = "application/ld+json";
-      faqScript.text = JSON.stringify(faqSchema);
-      document.head.appendChild(faqScript);
-    }
-
-    // Cleanup on unmount
-    return () => {
-      const s1 = document.getElementById("focsera-seo-ld-json");
-      if (s1) s1.remove();
-      const s2 = document.getElementById("focsera-faq-ld-json");
-      if (s2) s2.remove();
-    };
-  }, [data]);
-
   const accent = getCategoryAccent(data.subtitle);
   const bgAccent = getCategoryBgAccent(data.subtitle);
 
@@ -101,7 +35,7 @@ export default function SeoPageTemplate({ data }: Props) {
           <a href="#service-overview">Service details</a>
           <a href="#seo-process">How it works</a>
           <a href="#seo-questions">Your questions</a>
-          <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer">
+          <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer">
             Discuss your project <ArrowRight size={15} />
           </a>
         </div>
@@ -311,7 +245,7 @@ export default function SeoPageTemplate({ data }: Props) {
                 <p>
                   Discuss your requirements, scope, and timeline with our team.
                 </p>
-                <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer" className="btn-primary">
+                <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer" className="btn-primary">
                   Get a tailored quote <ArrowRight size={16} />
                 </a>
                 <small>Start with your brief. Agree on the details.</small>
@@ -406,36 +340,4 @@ export default function SeoPageTemplate({ data }: Props) {
       <MobileStickyBar serviceName={data.name} />
     </article>
   );
-}
-
-// ── Helper functions for SEO head management ──
-
-function setMeta(name: string, content: string) {
-  let el = document.querySelector(`meta[name="${name}"]`);
-  if (!el) {
-    el = document.createElement("meta");
-    el.setAttribute("name", name);
-    document.head.appendChild(el);
-  }
-  el.setAttribute("content", content);
-}
-
-function setMetaProperty(property: string, content: string) {
-  let el = document.querySelector(`meta[property="${property}"]`);
-  if (!el) {
-    el = document.createElement("meta");
-    el.setAttribute("property", property);
-    document.head.appendChild(el);
-  }
-  el.setAttribute("content", content);
-}
-
-function setLink(rel: string, href: string) {
-  let el = document.querySelector(`link[rel="${rel}"]`);
-  if (!el) {
-    el = document.createElement("link");
-    el.setAttribute("rel", rel);
-    document.head.appendChild(el);
-  }
-  el.setAttribute("href", href);
 }

@@ -101,14 +101,6 @@ export const SchoolPartnerships: React.FC<SchoolPartnershipsProps> = ({ onOpenPa
                 <span>Bring Beyond to Your School</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
-
-              <a
-                href="/images/Focsera_School_Pitch.pdf"
-                download
-                className="px-5 py-3.5 bg-white text-[#35102F] font-bold text-xs uppercase tracking-wider rounded-2xl border-2 border-[#35102F] text-center hover:bg-[#EDE2FA] transition-colors"
-              >
-                School Pitch PDF ↗
-              </a>
             </div>
           </div>
 

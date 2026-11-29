@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { supabase } from "../integrations/supabase/client";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { getOptimizedSlug } from "../lib/seoHelper";
 
 interface UnifiedPackage {
@@ -15,45 +15,8 @@ interface UnifiedPackage {
   metadata: any;
 }
 
-const fallbackPackages: UnifiedPackage[] = [
-  {
-    id: "pkg-celebrate-1",
-    domain: "Celebrate",
-    name: "Premium Birthday Event Package",
-    description:
-      "Complete celebration planning: thematic decoration, professional sound setup, MC/hosting, and cinematic event photography.",
-    price: 18500,
-    thumbnail: "/images/campaign/focsera-events.png",
-    is_active: true,
-    metadata: { tag: "POPULAR" },
-  },
-  {
-    id: "pkg-grow-1",
-    domain: "Grow",
-    name: "Business Website & SEO Launch",
-    description:
-      "High-converting custom website, local SEO optimization, and brand identity design.",
-    price: 24999,
-    thumbnail: "/images/campaign/focsera-business.png",
-    is_active: true,
-    metadata: { tag: "BUSINESS" },
-  },
-  {
-    id: "pkg-build-1",
-    domain: "Build",
-    name: "Modern Living Space Interior Makeover",
-    description:
-      "3D spatial visualization, material sourcing, customized modular furniture fabrication, and structural execution under expert supervision.",
-    price: 95000,
-    thumbnail: "/images/campaign/focsera-interiors.png",
-    is_active: true,
-    metadata: { tag: "INTERIORS" },
-  },
-];
-
 export default function FeaturedPackages() {
-  const [packages, setPackages] = useState<UnifiedPackage[]>(fallbackPackages);
-  const navigate = useNavigate();
+  const [packages, setPackages] = useState<UnifiedPackage[]>([]);
 
   useEffect(() => {
     const fetchPackages = async () => {
@@ -76,11 +39,6 @@ export default function FeaturedPackages() {
     fetchPackages();
   }, []);
 
-  const handleViewDetails = (pkg: UnifiedPackage) => {
-    const slug = getOptimizedSlug(pkg.name, "package", pkg.id);
-    navigate(`/${slug}`);
-  };
-
   const displayPackages = packages;
 
   return (
@@ -91,6 +49,7 @@ export default function FeaturedPackages() {
           <h2>Featured Packages</h2>
           <p>Thoughtfully planned. Beautifully delivered.</p>
         </header>
+        {packages.length === 0 && <p><Link to="/contact">Tell us about your project</Link> to discuss a package and quotation.</p>}
         <div className="f-block-grid">
           {displayPackages.map((pkg) => (
             <article key={pkg.id} className="f-quality-block f-package-block">
@@ -100,16 +59,16 @@ export default function FeaturedPackages() {
                 </span>
                 <h3>{pkg.name}</h3>
                 <p>{pkg.description}</p>
-                <button
-                  onClick={() => handleViewDetails(pkg)}
+                <Link
+                  to={`/${getOptimizedSlug(pkg.name, "package", pkg.id)}`}
                   className="f-block-action"
                 >
                   Explore package <ArrowRight size={16} />
-                </button>
+                </Link>
               </div>
               <div className="f-block-photo">
                 <img
-                  src={pkg.thumbnail || "/images/campaign/focsera-events.png"}
+                  src={pkg.thumbnail || "/images/campaign/focsera-events.webp"}
                   alt={pkg.name}
                   loading="lazy"
                 />

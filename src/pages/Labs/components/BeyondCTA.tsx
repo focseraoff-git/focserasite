@@ -7,7 +7,7 @@ interface BeyondCTAProps {
 }
 
 export const BeyondCTA: React.FC<BeyondCTAProps> = ({ onConnectClick }) => {
-  const whatsappUrl = `https://wa.me/919515802954?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/919515803954?text=${encodeURIComponent(
     "Hi Focsera! I'm interested in Beyond by Focsera education programs, workshops, and school partnerships. Can you share more details?"
   )}`;
 
@@ -56,14 +56,6 @@ export const BeyondCTA: React.FC<BeyondCTAProps> = ({ onConnectClick }) => {
             </a>
 
             {/* Secondary CTA */}
-            <a
-              href="/images/Focsera_School_Pitch.pdf"
-              download
-              className="w-full sm:w-auto px-8 py-4.5 bg-[#FFF9EF] text-[#35102F] font-black text-sm sm:text-base uppercase tracking-wider rounded-2xl border-2 border-[#35102F] shadow-[3px_4px_0px_#35102F] hover:shadow-[1px_2px_0px_#35102F] hover:translate-x-[2px] hover:translate-y-[2px] transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <FileDown className="w-4 h-4 text-[#35102F]" />
-              <span>Download School Pitch</span>
-            </a>
           </div>
 
           {/* Quick contact direct phone */}

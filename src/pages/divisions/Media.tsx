@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { supabase } from '../../lib/supabase';
 import FancyModal from '../../components/FancyModal';
 
+const MediaIntro = () => <DivisionIntro path="/media" title="A presence people remember." description="Content, branding, and media expertise to give your business a clearer voice. From your first creative brief to your next campaign." anchor="#media-packages"/>;
+
 // --- ICONS (using inline SVGs for self-containment) ---
 const Megaphone = (props) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -102,8 +104,8 @@ const packagesData = [
         standard_price: 25000,
         premium_price: 50000,
         included_services: [
-            "Social Media Marketing", 
-            "Running Ads (Meta, Google)", 
+            "Social Media Marketing",
+            "Running Ads (Meta, Google)",
             "SEO Optimization",
             "Brand Film / TVC",
             "12 Reels/Shorts",
@@ -607,7 +609,7 @@ const CreatorBoostModal = ({ isOpen, onClose }) => {
 
             // 3. WhatsApp Redirect
             const message = `Hello Focsera! I just booked the *CreatorBoost 10X Pack*.\n\n*Name:* ${details.name}\n*Phone:* ${details.phone}\n*Link:* ${details.sample_link}\n\nPlease confirm my slot!`;
-            const whatsappUrl = `https://wa.me/919515802954?text=${encodeURIComponent(message)}`;
+            const whatsappUrl = `https://wa.me/919515803954?text=${encodeURIComponent(message)}`;
 
             // Show success & redirect
             alert("Booking Saved! Redirecting to WhatsApp to finalize...");
@@ -815,7 +817,7 @@ const LandingPage = ({ onBookNow, packages, individualServices, loadError, onRet
 
     return (
         <>
-            <DivisionIntro path="/media" title="A presence people remember." description="Content, branding, and media expertise to give your business a clearer voice. From your first creative brief to your next campaign." anchor="#media-packages"/>
+
 
 
             {/* UPGRADED: CreatorBoost Offer Section (Moved to Top) */}
@@ -1697,18 +1699,12 @@ export default function App() {
     };
 
     if (isLoading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-[#050505]">
-                <div className="text-center">
-                    <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4 shadow-[0_0_15px_rgba(37,99,235,0.5)]"></div>
-                    <p className="text-lg font-bold text-gray-300">Loading Focsera Media...</p>
-                </div>
-            </div>
-        );
+        return <><MediaIntro /><p role="status" className="p-container">Loading available packages. You can also <a href="/contact">contact Focsera</a> to discuss your brief.</p></>;
     }
 
     return (
         <>
+            {currentView === 'landing' && <MediaIntro />}
             <style>{`
                 :root { --brand-blue: #0052CC; --brand-blue-dark: #0047b3; }
                 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -1735,7 +1731,7 @@ export default function App() {
                     50% { transform: translateY(-10px); }
                 }
                 .animate-bounce-slow { animation: bounce-slow 2s ease-in-out infinite; }
-                
+
                 @keyframes shimmer {
                     0% { transform: translateX(-100%) skewX(-15deg); }
                     100% { transform: translateX(200%) skewX(-15deg); }

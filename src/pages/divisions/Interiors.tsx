@@ -41,7 +41,8 @@ import {
     Lamp,
     Map
 } from 'lucide-react';
-import MapPicker from '../../components/MapPicker';
+import { lazy, Suspense } from 'react';
+const MapPicker = lazy(() => import('../../components/MapPicker'));
 
 // --- Types (Shared) ---
 type IntentType = 'Room-Wise' | 'Full Home' | null;
@@ -509,6 +510,7 @@ function QuoteGenerator() {
             </div>
 
             {isMapOpen && (
+                <Suspense fallback={<div className="interiors-map-loading" role="status">Loading location map...</div>}>
                 <MapPicker
                     onClose={() => setIsMapOpen(false)}
                     onConfirm={(address) => {
@@ -516,6 +518,7 @@ function QuoteGenerator() {
                         setIsMapOpen(false);
                     }}
                 />
+                </Suspense>
             )}
         </div >
     );
@@ -593,7 +596,7 @@ export default function Interiors() {
             // Send automated email (reuse existing function)
             await supabase.functions.invoke('send-interior-quote-email', {
                 body: {
-                    email: bookForm.email || 'creators@focsera.com', // Admin or fallback
+                    email: bookForm.email || 'info.focsera@gmail.com', // Admin or fallback
                     name: bookForm.name,
                     intent: 'Site Visit Request',
                     budgetTier: bookForm.budget,
@@ -610,24 +613,7 @@ export default function Interiors() {
     };
 
     return (
-        <div className="bg-[#020202] text-white font-sans selection:bg-[#FB923C]/30 selection:text-[#FB923C] relative overflow-x-hidden">
-            <style>{`
-                .text-gold { color: #FB923C; }
-                .bg-gold { background-color: #FB923C; }
-                .border-gold { border-color: #FB923C; }
-                .glass-card {
-                    background: rgba(255, 255, 255, 0.03);
-                    backdrop-filter: blur(20px);
-                    -webkit-backdrop-filter: blur(20px);
-                    border: 1px solid rgba(255, 255, 255, 0.08);
-                }
-                .glass-card:hover {
-                    background: rgba(255, 255, 255, 0.06);
-                    border-color: rgba(251, 146, 60, 0.3);
-                    box-shadow: 0 0 30px rgba(251, 146, 60, 0.1);
-                }
-            `}</style>
-
+        <div className="interiors-page bg-[#020202] text-white font-sans selection:bg-[#FB923C]/30 selection:text-[#FB923C] relative overflow-x-hidden">
             {/* Cinematic Noise Overlay & Ambient Light */}
             <div className="fixed inset-0 z-50 pointer-events-none opacity-[0.04] mix-blend-overlay" style={{ backgroundImage: 'url("https://grainy-gradients.vercel.app/noise.svg")' }}></div>
             <div className="fixed top-0 left-0 w-full h-[500px] bg-gradient-to-b from-[#FB923C]/5 to-transparent pointer-events-none z-0"></div>

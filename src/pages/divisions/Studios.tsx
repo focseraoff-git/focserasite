@@ -147,8 +147,8 @@ const studiosData: ServicePageData = {
 
   ctaTitle: 'Ready to create stunning visuals?',
   ctaDescription: 'Share your creative brief and get a tailored quotation for your photography or videography project.',
-  pdfPath: '/images/Focsera_Studios_Packages.pdf',
-  pdfLabel: 'Download Studios Brochure',
+
+
   whatsappMessage: 'Hi Focsera! I\'m interested in your photography/videography services. Can you share more details?',
 };
 

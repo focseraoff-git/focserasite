@@ -169,7 +169,7 @@ export default function RefundPolicyPage() {
                 For any questions regarding refunds or cancellations, contact us
                 at{" "}
                 <a
-                  href="mailto:contact@focsera.in"
+                  href="mailto:info.focsera@gmail.com"
                   className="underline decoration-neutral-600 underline-offset-4"
                 >
                   info.focsera@gmail.com

@@ -173,8 +173,8 @@ const webData: ServicePageData = {
 
   ctaTitle: 'Ready to build your custom website?',
   ctaDescription: 'Share your project idea and get a detailed proposal with timeline and transparent pricing within 48 hours.',
-  pdfPath: '/images/Web_Development_Packages.pdf',
-  pdfLabel: 'Download Web Brochure',
+
+
   whatsappMessage: 'Hi Focsera! I need a website built for my business. Can you share more details about your Web Development packages?',
 };
 

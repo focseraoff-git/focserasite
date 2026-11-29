@@ -92,7 +92,7 @@ export default function Navbar() {
           >
             <Download size={20} />
           </a>
-          <a className="p-button" href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer">
+          <a className="p-button" href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer">
             Let's talk <ArrowUpRight size={16} />
           </a>
           <button
@@ -119,7 +119,7 @@ export default function Navbar() {
               <br />
               thinking of?
             </h3>
-            <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer" className="p-text-link">
+            <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer" className="p-text-link">
               Let's figure it out <ArrowUpRight size={16} />
             </a>
           </div>
@@ -167,7 +167,7 @@ export default function Navbar() {
             ["Beyond", "/beyond"],
             ["Contact", "/contact"],
           ].map(([n, p]) => (
-            p === "/contact" ? <a href="https://wa.me/919515802954" key={p} target="_blank" rel="noopener noreferrer">{n}<ArrowUpRight size={16}/></a> : <Link to={p} key={p}>{n}<ArrowUpRight size={16}/></Link>
+            p === "/contact" ? <a href="https://wa.me/919515803954" key={p} target="_blank" rel="noopener noreferrer">{n}<ArrowUpRight size={16}/></a> : <Link to={p} key={p}>{n}<ArrowUpRight size={16}/></Link>
           ))}
         </nav>
       )}

@@ -38,7 +38,7 @@ export default function Footer() {
               </span>
               <ArrowUpRight size={20} />
             </a>
-            <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer">
               Have something in mind? Let's talk <ArrowUpRight size={16} />
             </a>
           </div>
@@ -73,7 +73,7 @@ export default function Footer() {
               >
                 <Linkedin size={19} />
               </a>
-              <a href="mailto:info@focsera.com" aria-label="Email Focsera">
+              <a href="mailto:info.focsera@gmail.com" aria-label="Email Focsera">
                 <Mail size={19} />
               </a>
             </div>
@@ -101,14 +101,15 @@ export default function Footer() {
             <Link to="/arenax">
               ArenaX <ArrowUpRight size={12} />
             </Link>
-            <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer">Partner with us</a>
+            <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer">Partner with us</a>
           </nav>
           <nav aria-label="Footer support">
             <h3>Here for you</h3>
-            <Link to="/#faq">FAQs</Link>
+            <Link to="/faq">FAQs</Link>
+            <Link to="/download">Download the app</Link>
             <Link to="/account">Your account</Link>
-            <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer">Get in touch</a>
-            <a href="mailto:info@focsera.com">info@focsera.com</a>
+            <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer">Get in touch</a>
+            <a href="mailto:info.focsera@gmail.com">info.focsera@gmail.com</a>
             <a href="tel:+919515803954">+91 95158 03954</a>
             <Link to="/#packages">
               Explore packages <ArrowUpRight size={12} />

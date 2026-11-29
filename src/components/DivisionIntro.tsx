@@ -1,3 +1,4 @@
+import { publicPages } from '../seo/publicPages.mjs';
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { serviceVisuals } from "../design/services";
@@ -24,14 +25,14 @@ export default function DivisionIntro({
           {s.title}
         </div>
         <span className="p-eyebrow">{s.label}</span>
-        <h1>{title}</h1>
+        <h1>{publicPages[path as keyof typeof publicPages]?.[0].split(" | ")[0] || title}</h1>
         <p className="p-lead">{description}</p>
         <div className="p-actions">
           <a href={anchor} className="p-button">
             {label}
             <ArrowRight size={17} />
           </a>
-          <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer" className="p-text-link">
+          <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer" className="p-text-link">
             Let's talk <ArrowUpRight size={17} />
           </a>
         </div>
@@ -45,7 +46,7 @@ export default function DivisionIntro({
         </div>
       </div>
       <figure className="p-service-visual">
-        <img src={s.image} alt={s.alt} />
+        <img src={s.image} alt={s.alt} width={1536} height={1024} fetchPriority="high" />
         <figcaption>
           <span>{s.label}</span>
           <strong>{s.description}</strong>

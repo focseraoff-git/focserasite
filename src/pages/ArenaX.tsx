@@ -10,7 +10,7 @@ export default function ArenaXPage() {
       {/* HERO */}
       <section className="relative h-[85vh] flex items-center justify-center text-center px-6">
         
-        <div className="absolute inset-0 bg-[url('/ArenaXDraft1.jpg')] bg-cover bg-center opacity-20" />
+        <div className="absolute inset-0 bg-[url('/images/campaign/focsera-events.webp')] bg-cover bg-center opacity-20" />
 
         <div className="absolute inset-0 bg-gradient-to-b from-[#2D1A14]/60 to-[#2D1A14]" />
 

@@ -15,47 +15,8 @@ interface PartnerProfile {
   bio: string | null;
 }
 
-const fallbackPartners: PartnerProfile[] = [
-  {
-    id: "p-1",
-    name: "Rajesh Kumar",
-    category: "Celebrate",
-    sub_category: "Event Planner & Decorator",
-    avatar_url: "/images/campaign/focsera-events.png",
-    rating: 4.9,
-    reviews_count: 38,
-    is_verified: true,
-    experience_years: 8,
-    bio: "Specialist in thematic event design, birthday planning, corporate gatherings, and custom lighting arrangements.",
-  },
-  {
-    id: "p-2",
-    name: "Priya Sharma",
-    category: "Build",
-    sub_category: "Interior Architect",
-    avatar_url: "/images/campaign/focsera-business.png",
-    rating: 4.8,
-    reviews_count: 24,
-    is_verified: true,
-    experience_years: 6,
-    bio: "Expert in residential transformations, modular kitchen styling, space-optimization renders, and architectural execution.",
-  },
-  {
-    id: "p-3",
-    name: "Ananya Rao",
-    category: "Create",
-    sub_category: "Commercial Photographer",
-    avatar_url: "/images/campaign/focsera-photography.png",
-    rating: 5.0,
-    reviews_count: 52,
-    is_verified: true,
-    experience_years: 5,
-    bio: "Specialized in cinematic product shoots, portfolio headshots, wedding photography, and premium digital reels.",
-  },
-];
-
 export default function FeaturedPartners() {
-  const [partners, setPartners] = useState<PartnerProfile[]>(fallbackPartners);
+  const [partners, setPartners] = useState<PartnerProfile[]>([]);
 
   useEffect(() => {
     const fetchPartners = async () => {
@@ -98,9 +59,10 @@ export default function FeaturedPartners() {
       <div className="p-container">
         <header className="f-block-heading">
           <span className="p-eyebrow">The people behind the possibilities</span>
-          <h2>Experts Vetted for Quality</h2>
+          <h2>Find your creative specialist</h2>
           <p>Meet the specialists who bring your ideas to life.</p>
         </header>
+        {partners.length === 0 && <p>Explore photography, events, interiors and digital specialists in the <a href="/download">Focsera app</a>, or <a href="/contact">contact us</a> to discuss your requirements.</p>}
         <div className="f-block-grid">
           {displayPartners.map((partner) => (
             <article

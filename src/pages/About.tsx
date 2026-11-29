@@ -39,7 +39,7 @@ export default function About() {
             people and businesses turn good ideas into meaningful experiences.
           </p>
           <div className="p-actions">
-            <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer" className="p-button">
+            <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer" className="p-button">
               Get to know us <ArrowUpRight size={17} />
             </a>
             <Link to="/journey" className="p-text-link">
@@ -48,7 +48,7 @@ export default function About() {
           </div>
         </div>
         <img
-          src="/images/campaign/focsera-business.png"
+          src="/images/campaign/focsera-business.webp"
           alt="Focsera creative specialist at work"
         />
       </section>
@@ -132,7 +132,7 @@ export default function About() {
             Our next conversation.
           </h2>
         </div>
-        <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer" className="p-button">
+        <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer" className="p-button">
           Let's talk <ArrowUpRight size={17} />
         </a>
       </section>

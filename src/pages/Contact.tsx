@@ -1,3 +1,4 @@
+import { trackEnquirySubmitted } from '../lib/seoAnalytics';
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
 import {
@@ -72,6 +73,7 @@ export default function Contact() {
       if (error) throw error;
 
       setStatus("success");
+      trackEnquirySubmitted();
       setFormData({
         // Reset form on success
         name: "",
@@ -85,7 +87,7 @@ export default function Contact() {
       console.error("Error submitting to Supabase or network:", err);
       // Provide a more detailed message if Supabase returns details
       const friendly =
-        "We could not send your message. Please try again, or email info@focsera.com.";
+        "We could not send your message. Please try again, or email info.focsera@gmail.com.";
       setFormError(friendly);
       setStatus("error");
     }
@@ -117,10 +119,10 @@ export default function Contact() {
                   <h3 className="text-xl font-semibold text-gray-900 mb-2">
                     Email Us
                   </h3>
-                  <a href="mailto:info@focsera.com" className="text-gray-600">
-                    info@focsera.com
+                  <a href="mailto:info.focsera@gmail.com" className="text-gray-600">
+                    info.focsera@gmail.com
                   </a>
-                  <p className="text-gray-600">collab@focsera.com</p>
+                  <p className="text-gray-600">info.focsera@gmail.com</p>
                 </div>
               </div>
 
@@ -144,10 +146,10 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                    Visit Us
+                    Service area
                   </h3>
-                  <p className="text-gray-600"></p>
-                  <p className="text-gray-600">Coming Soon</p>
+                  <p className="text-gray-600">Hyderabad</p>
+                  <p className="text-gray-600">Contact us to confirm your project location and availability.</p>
                 </div>
               </div>
             </div>

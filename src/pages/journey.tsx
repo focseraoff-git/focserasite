@@ -205,11 +205,11 @@ export default function JourneyPage() {
   // Data
   // Data
   const featuredMedia: MediaItem[] = [
-    { title: "Moments of Joy", caption: "Celebration", mediaId: "/images/journey/IMG_0566.png", type: "image", aspectRatio: "9:16" },
-    { title: "Art & Tradition", caption: "Rangoli Art", mediaId: "/images/journey/IMG_0569.png", type: "image", aspectRatio: "9:16" },
-    { title: "Community Spirit", caption: "Togetherness", mediaId: "/images/journey/IMG_05959_.png", type: "image", aspectRatio: "16:9" },
-    { title: "Shared Happiness", caption: "Festive Vibes", mediaId: "/images/journey/IMG_0575.png", type: "image", aspectRatio: "9:16" },
-    { title: "Cultural Essence", caption: "Heritage", mediaId: "/images/journey/IMG_0578.png", type: "image", aspectRatio: "9:16" },
+    { title: "Moments of Joy", caption: "Celebration", mediaId: "/images/journey/IMG_0566.webp", type: "image", aspectRatio: "9:16" },
+    { title: "Art & Tradition", caption: "Rangoli Art", mediaId: "/images/journey/IMG_0569.webp", type: "image", aspectRatio: "9:16" },
+    { title: "Community Spirit", caption: "Togetherness", mediaId: "/images/journey/IMG_05959_.webp", type: "image", aspectRatio: "16:9" },
+    { title: "Shared Happiness", caption: "Festive Vibes", mediaId: "/images/journey/IMG_0575.webp", type: "image", aspectRatio: "9:16" },
+    { title: "Cultural Essence", caption: "Heritage", mediaId: "/images/journey/IMG_0578.webp", type: "image", aspectRatio: "9:16" },
   ];
 
 

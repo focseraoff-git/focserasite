@@ -175,7 +175,7 @@ export default function Pilo() {
           <a href="#pilo-coming-soon">Coming soon</a>
           <a href="#pilo-approach">Our approach</a>
         </nav>
-        <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer" className="pilo-small-link">
+        <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer" className="pilo-small-link">
           Let's talk <ArrowUpRight size={16} />
         </a>
       </div>
@@ -196,7 +196,7 @@ export default function Pilo() {
             ecosystem, built around your business.
           </p>
           <div className="pilo-actions">
-            <a className="pilo-button" href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer">
+            <a className="pilo-button" href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer">
               Find your Pilo <ArrowUpRight size={18} />
             </a>
             <a className="pilo-link" href="#pilo-solutions">
@@ -510,7 +510,7 @@ export default function Pilo() {
               </span>
               <h3>{industry.headline}</h3>
               <p>{industry.description}</p>
-              <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer" className="pilo-link">
+              <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer" className="pilo-link">
                 Let's discuss your workflow <ArrowUpRight size={17} />
               </a>
             </div>
@@ -553,7 +553,7 @@ export default function Pilo() {
             workflows that understand your industry. Start with the problems
             worth solving, then build a clearer path forward.
           </p>
-          <a className="pilo-button" href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer">
+          <a className="pilo-button" href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer">
             Tell us how you work <ArrowUpRight size={18} />
           </a>
         </div>
@@ -597,7 +597,7 @@ export default function Pilo() {
           <p>
             Tell us about your business. Let's find the right starting point.
           </p>
-          <a className="pilo-button" href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer">
+          <a className="pilo-button" href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer">
             Start a conversation <ArrowUpRight size={18} />
           </a>
           <Link to="/" className="pilo-back">

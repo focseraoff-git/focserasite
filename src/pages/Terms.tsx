@@ -172,7 +172,7 @@ export default function TermsPage() {
             <Mail className="mt-0.5 h-5 w-5 text-neutral-300" aria-hidden />
             <div>
               <h3 className="text-base font-semibold">Contact</h3>
-              <p className="text-neutral-300">Email: <a href="mailto:contact@focsera.in" className="underline decoration-neutral-600 underline-offset-4">contact@focsera.in</a></p>
+              <p className="text-neutral-300">Email: <a href="mailto:info.focsera@gmail.com" className="underline decoration-neutral-600 underline-offset-4">info.focsera@gmail.com</a></p>
             </div>
           </div>
           <div className="flex items-start gap-3">

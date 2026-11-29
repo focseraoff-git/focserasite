@@ -181,42 +181,18 @@ function getPartnerSlug(partner) {
   return getOptimizedSlug(partner.sub_category || partner.name || '', 'partner', partner.id);
 }
 
+// Service metadata deliberately omits ratings, prices, availability and locations
+// until those facts have been approved for public structured data.
 function getPackageSchema(pkg) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    'name': pkg.name,
-    'description': pkg.description || `Focsera premium curated package for ${pkg.domain}.`,
-    'image': pkg.thumbnail || '',
-    'brand': { '@type': 'Brand', 'name': 'Focsera' },
-    'offers': {
-      '@type': 'Offer',
-      'price': 'Enquire',
-      'priceCurrency': 'INR',
-      'availability': 'https://schema.org/InStock',
-    },
-  };
+  return { '@context': 'https://schema.org', '@type': 'Service',
+    name: pkg.name, description: pkg.description || '',
+    provider: { '@type': 'Organization', name: 'Focsera', url: 'https://www.focsera.in' } };
 }
-
 function getPartnerSchema(partner) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    'name': partner.sub_category || partner.category || 'Focsera Partner',
-    'image': partner.avatar_url || '',
-    'description': partner.bio || `Verified expert in ${partner.sub_category || partner.category}.`,
-    'address': {
-      '@type': 'PostalAddress',
-      'addressLocality': 'Hyderabad',
-      'addressRegion': 'Telangana',
-      'addressCountry': 'IN',
-    },
-    'aggregateRating': {
-      '@type': 'AggregateRating',
-      'ratingValue': partner.rating ? partner.rating.toString() : '5.0',
-      'reviewCount': partner.reviews_count ? partner.reviews_count.toString() : '1',
-    },
-  };
+  return { '@context': 'https://schema.org', '@type': 'Service',
+    name: partner.sub_category || partner.category || 'Focsera service',
+    description: partner.bio || '',
+    provider: { '@type': 'Organization', name: 'Focsera', url: 'https://www.focsera.in' } };
 }
 
 function getSeoMetadata(name, category, bio, itemType, locationName = 'Hyderabad') {
@@ -225,7 +201,7 @@ function getSeoMetadata(name, category, bio, itemType, locationName = 'Hyderabad
   let categoryLabel = 'Services';
   
   if (cleanCategory.includes('event') || cleanCategory.includes('planner') || cleanCategory.includes('host')) {
-    titleSuffix = `Best Event Planning & Coordination Services in ${locationName}`;
+    titleSuffix = `Event Planning & Coordination Services in ${locationName}`;
     categoryLabel = 'Event Planners & Decorators';
   } else if (cleanCategory.includes('interior') || cleanCategory.includes('makeover')) {
     titleSuffix = `Premium Residential & Commercial Interior Designers in ${locationName}`;
@@ -237,7 +213,7 @@ function getSeoMetadata(name, category, bio, itemType, locationName = 'Hyderabad
     titleSuffix = `Creative Photography & Cinematic Videos in ${locationName}`;
     categoryLabel = 'Photography & Videography';
   } else if (cleanCategory.includes('web') || cleanCategory.includes('design') || cleanCategory.includes('developer') || cleanCategory.includes('coder')) {
-    titleSuffix = `Top Website Development & UI/UX Design in ${locationName}`;
+    titleSuffix = `Website Development & UI/UX Design in ${locationName}`;
     categoryLabel = 'Website Development & UI/UX Design';
   }
 
@@ -423,8 +399,8 @@ async function generatePages() {
           price: pkg.price || pkg.price_min || 'Enquire',
           thumbnail: pkg.thumbnail || '',
           isVerified: false,
-          rating: 5,
-          reviews: 120,
+          rating: 0,
+          reviews: 0,
           exp: 6,
           categoryDetails: details,
           themeColors: { primary: '', text: '', bgGlow: '', border: '' },
@@ -487,7 +463,7 @@ async function generatePages() {
           price: partner.price || 'Enquire',
           thumbnail: partner.avatar_url || '',
           isVerified: partner.is_verified || false,
-          rating: partner.rating || 5.0,
+          rating: partner.rating || 0,
           reviews: partner.reviews_count || 0,
           exp: partner.experience_years || 5,
           categoryDetails: details,

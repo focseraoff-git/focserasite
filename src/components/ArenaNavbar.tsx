@@ -25,7 +25,7 @@ export const Navbar = () => {
         </Link>
         <nav className="p-desktop-nav" aria-label="ArenaX navigation">
           {links.map(([n, p]) => (
-            n === "Contact" ? <a key={p} href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer">{n}</a> : <Link
+            n === "Contact" ? <a key={p} href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer">{n}</a> : <Link
               key={p}
               to={p}
               aria-current={location.pathname === p ? "page" : undefined}
@@ -56,7 +56,7 @@ export const Navbar = () => {
           aria-label="ArenaX mobile navigation"
         >
           {links.map(([n, p]) => (
-            n === "Contact" ? <a key={p} href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer">{n}<ArrowUpRight size={15}/></a> : <Link key={p} to={p}>
+            n === "Contact" ? <a key={p} href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer">{n}<ArrowUpRight size={15}/></a> : <Link key={p} to={p}>
               {n}
               <ArrowUpRight size={15} />
             </Link>

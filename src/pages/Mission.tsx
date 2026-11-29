@@ -43,13 +43,13 @@ export default function Mission() {
             technology, and experiences that turn ideas into reality.
           </p>
           <div className="p-actions">
-            <a className="p-button" href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer">
+            <a className="p-button" href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer">
               Build something with us <ArrowUpRight size={17} />
             </a>
           </div>
         </div>
         <img
-          src="/images/campaign/focsera-collective.png"
+          src="/images/campaign/focsera-collective.webp"
           alt="A Focsera specialist bringing digital ideas to life"
         />
       </section>
@@ -117,7 +117,7 @@ export default function Mission() {
             that moves you forward.
           </h2>
         </div>
-        <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer" className="p-button">
+        <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer" className="p-button">
           Start a conversation <ArrowUpRight size={17} />
         </a>
       </section>

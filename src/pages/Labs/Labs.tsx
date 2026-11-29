@@ -33,7 +33,7 @@ export const BeyondLabsPage: React.FC = () => {
 
   const handleOpenPartnerModal = (program?: string) => {
     const message = program ? `Hi Focsera, I would like to discuss ${program} with Beyond.` : 'Hi Focsera, I would like to discuss a Beyond partnership.';
-    window.open(`https://wa.me/919515802954?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/919515803954?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
 
   const scrollToSection = (id: string) => {

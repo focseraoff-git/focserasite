@@ -127,7 +127,7 @@ export default function SeoHero({ data }: Props) {
                 Book on Focsera App
                 <ArrowRight size={16} />
               </a>
-              <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer" className="seo-enquire">
+              <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer" className="seo-enquire">
                 Get a tailored quote <ArrowRight size={16} />
               </a>
               <a

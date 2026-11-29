@@ -15,6 +15,7 @@ import { serviceVisuals } from "../design/services";
 import FeaturedPackages from "../components/FeaturedPackages";
 import FeaturedPartners from "../components/FeaturedPartners";
 import HomeFAQ from "../components/HomeFAQ";
+import PortfolioSection from "../components/PortfolioSection";
 const mainServices = [
   { ...serviceVisuals[1], icon: CalendarDays, title: "Events & celebrations" },
   { ...serviceVisuals[0], icon: Camera, title: "Studios & photography" },
@@ -47,8 +48,10 @@ export default function Home() {
       <section className="g-hero" aria-labelledby="grand-title">
         <div className="g-hero-art">
           <img
-            src="/images/campaign/focsera-collective.png"
+            src="/images/campaign/focsera-collective.webp"
             alt="Campaign illustration of creative, event, digital and interior professionals in Focsera blue"
+            width={1536}
+            height={1024}
             fetchPriority="high"
           />
         </div>
@@ -58,20 +61,20 @@ export default function Home() {
             <span /> YOUR WORLD. ELEVATED.
           </span>
           <h1 id="grand-title">
-            Everything extraordinary.
+            Creative services.
             <br />
-            <em>At your doorstep.</em>
+            <em>Extraordinary possibilities.</em>
           </h1>
           <p>
             Big celebrations. Beautiful stories. Bolder businesses.{" "}
             <br />
-            The expertise to bring your world to life, all in one place.
+            Creative, event, digital and interior expertise in Hyderabad.
           </p>
           <div className="p-actions">
             <a href="#solutions" className="p-button">
               Explore Focsera <ArrowUpRight size={18} />
             </a>
-            <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer" className="p-button p-button-outline">
+            <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer" className="p-button p-button-outline">
               Plan your project <ArrowRight size={17} />
             </a>
           </div>
@@ -83,6 +86,7 @@ export default function Home() {
           </a>
         </div>
       </section>
+      <PortfolioSection />
       <div className="g-brand-ribbon" aria-label="Focsera service worlds">
         <span>CREATE</span>
         <Sparkles />
@@ -166,7 +170,7 @@ export default function Home() {
               <span className="p-eyebrow">Made for your world</span>
               <h2>Make room for remarkable.</h2>
             </div>
-            <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer" className="p-text-link">
+            <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer" className="p-text-link">
               Find your perfect fit <ArrowUpRight size={17} />
             </a>
           </div>
@@ -203,7 +207,7 @@ export default function Home() {
               We bring the right people and a clear process together, so you can
               focus on what matters.
             </p>
-            <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer" className="p-button p-button-light">
+            <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer" className="p-button p-button-light">
               Start your project <ArrowUpRight size={18} />
             </a>
           </div>
@@ -254,7 +258,7 @@ export default function Home() {
             "Schools & institutions",
             "Hospitality & retail",
           ].map((x) => (
-            <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer" key={x}>
+            <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer" key={x}>
               {x}
               <ArrowUpRight size={16} />
             </a>
@@ -303,7 +307,7 @@ export default function Home() {
             Let's make it happen.
           </h2>
         </div>
-        <a href="https://wa.me/919515802954" target="_blank" rel="noopener noreferrer" className="p-button">
+        <a href="https://wa.me/919515803954" target="_blank" rel="noopener noreferrer" className="p-button">
           Talk to Focsera <MessageCircle size={18} />
         </a>
       </section>

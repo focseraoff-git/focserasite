@@ -1,10 +1,10 @@
+import { publicPages } from '../seo/publicPages.mjs';
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  Download,
   MessageCircle,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -66,8 +66,6 @@ export interface ServicePageData {
   // CTA
   ctaTitle: string;
   ctaDescription: string;
-  pdfPath?: string;
-  pdfLabel?: string;
 
   // WhatsApp
   whatsappMessage: string;
@@ -89,7 +87,7 @@ export default function ServicePage({ data }: ServicePageProps) {
   const packages =
     data.packageCategories?.[category]?.packages || data.packages || [];
   const enquiry = (name?: string) =>
-    `https://wa.me/919515802954?text=${encodeURIComponent(name ? `${data.whatsappMessage} I am interested in ${name}.` : data.whatsappMessage)}`;
+    `https://wa.me/919515803954?text=${encodeURIComponent(name ? `${data.whatsappMessage} I am interested in ${name}.` : data.whatsappMessage)}`;
   return (
     <div className="service-redesign">
       <section className="p-container p-service-hero">
@@ -100,7 +98,7 @@ export default function ServicePage({ data }: ServicePageProps) {
             {visual.title}
           </div>
           <span className="p-eyebrow">{data.heroTag}</span>
-          <h1>{data.heroTitle}</h1>
+          <h1>{publicPages[pathname as keyof typeof publicPages]?.[0].split(" | ")[0] || data.heroTitle}</h1>
           <p className="p-lead">{data.heroSubtitle}</p>
           <div className="p-actions">
             <a
@@ -125,7 +123,7 @@ export default function ServicePage({ data }: ServicePageProps) {
           </div>
         </div>
         <figure className="p-service-visual">
-          <img src={visual.image} alt={visual.alt} />
+          <img src={visual.image} alt={visual.alt} width={1536} height={1024} fetchPriority="high" />
           <figcaption>
             <span>{visual.label}</span>
             <strong>Ideas. Expertise. Execution.</strong>
@@ -167,24 +165,13 @@ export default function ServicePage({ data }: ServicePageProps) {
           </div>
         </div>
       </section>
-      {(packages.length > 0 || data.pdfPath) && (
+      {packages.length > 0 && (
         <section id="packages" className="p-section p-container">
           <div className="p-section-heading">
             <div>
               <span className="p-eyebrow">Find your fit</span>
               <h2>A plan for every ambition.</h2>
             </div>
-            {data.pdfPath && (
-              <a
-                className="p-button p-button-outline"
-                href={data.pdfPath}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Download size={17} />
-                {data.pdfLabel || "Download packages"}
-              </a>
-            )}
           </div>
           {data.packageCategories && (
             <div
