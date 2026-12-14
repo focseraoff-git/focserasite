@@ -215,10 +215,13 @@ export default function PortfolioSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const groupRef = useRef<HTMLDivElement | null>(null);
-  const hoverDirRef = useRef<-1 | 0 | 1>(0);
   const offsetRef = useRef(0);
   const halfWidthRef = useRef(0);
-  const impulseRef = useRef(0);
+  const clickTransitionRef = useRef<{
+    from: number;
+    to: number;
+    startedAt: number;
+  } | null>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -245,7 +248,8 @@ export default function PortfolioSection() {
 
     let rafId = 0;
     let lastTime = performance.now();
-    let velocity = 55;
+    const autoSpeed = 35;
+    const clickDuration = 520;
 
     const step = (now: number) => {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
@@ -253,25 +257,26 @@ export default function PortfolioSection() {
 
       const half = halfWidthRef.current;
       if (isVisible && !document.hidden && half > 0) {
-        const dir = hoverDirRef.current;
-        const targetVelocity = dir === 0 ? 55 : dir * 420;
-        velocity += (targetVelocity - velocity) * Math.min(1, dt * 10);
+        const transition = clickTransitionRef.current;
+        if (transition) {
+          const progress = Math.min(1, (now - transition.startedAt) / clickDuration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          let next = transition.from + (transition.to - transition.from) * eased;
 
-        let stepDelta = velocity * dt;
-        if (Math.abs(impulseRef.current) > 0.5) {
-          const impulseStep = impulseRef.current * Math.min(1, dt * 10);
-          stepDelta += impulseStep;
-          impulseRef.current -= impulseStep;
+          if (progress === 1) {
+            if (next >= half) next -= half;
+            if (next < 0) next += half;
+            clickTransitionRef.current = null;
+          }
+
+          offsetRef.current = next;
+          track.style.transform = `translate3d(${-next}px, 0, 0)`;
         } else {
-          impulseRef.current = 0;
+          let next = offsetRef.current + autoSpeed * dt;
+          if (next >= half) next -= half;
+          offsetRef.current = next;
+          track.style.transform = `translate3d(${-next}px, 0, 0)`;
         }
-
-        let next = offsetRef.current + stepDelta;
-        if (next >= half) next -= half;
-        if (next < 0) next += half;
-        offsetRef.current = next;
-
-        track.style.transform = `translate3d(${-next}px, 0, 0)`;
       }
 
       rafId = requestAnimationFrame(step);
@@ -286,7 +291,23 @@ export default function PortfolioSection() {
   }, []);
 
   const nudge = (direction: -1 | 1) => {
-    impulseRef.current += direction * 340;
+    const group = groupRef.current;
+    const firstCard = group?.querySelector<HTMLElement>(".portfolio-row-card");
+    if (!group || !firstCard) return;
+
+    const styles = window.getComputedStyle(group);
+    const gap = Number.parseFloat(styles.columnGap || styles.gap) || 0;
+    const distance = firstCard.getBoundingClientRect().width + gap;
+    let from = offsetRef.current;
+
+    // The second copy of the row makes moving backward across the loop seamless.
+    if (direction < 0 && from < distance) from += halfWidthRef.current;
+
+    clickTransitionRef.current = {
+      from,
+      to: from + direction * distance,
+      startedAt: performance.now(),
+    };
   };
 
   return (
@@ -311,8 +332,6 @@ export default function PortfolioSection() {
           type="button"
           className="portfolio-nav-btn portfolio-nav-btn--left"
           aria-label="Scroll portfolio left"
-          onMouseEnter={() => { hoverDirRef.current = -1; }}
-          onMouseLeave={() => { hoverDirRef.current = 0; }}
           onClick={() => nudge(-1)}
         >
           <ChevronLeft size={22} />
@@ -337,8 +356,6 @@ export default function PortfolioSection() {
           type="button"
           className="portfolio-nav-btn portfolio-nav-btn--right"
           aria-label="Scroll portfolio right"
-          onMouseEnter={() => { hoverDirRef.current = 1; }}
-          onMouseLeave={() => { hoverDirRef.current = 0; }}
           onClick={() => nudge(1)}
         >
           <ChevronRight size={22} />
