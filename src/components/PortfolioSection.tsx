@@ -72,6 +72,16 @@ const portfolioItems: PortfolioItem[] = [
     video: "/images/portfolio/real-view-reel.mp4",
   },
   {
+    kind: "brand",
+    name: "Soulful Spark Fashion",
+    category: "Fashion · Social media reel",
+    detail: "A bright, detail-led look at a floral mustard yellow style.",
+    image: "",
+    alt: "",
+    art: "fashion",
+    video: "/images/portfolio/soulful-spark-fashion-reel.mp4",
+  },
+  {
     kind: "event",
     name: "A birthday to remember",
     category: "Birthday · Full event management",
