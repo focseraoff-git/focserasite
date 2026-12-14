@@ -94,6 +94,7 @@ export default function Footer() {
           <nav aria-label="Footer company">
             <h3>The Focsera world</h3>
             <Link to="/about">About us</Link>
+            <Link to="/work">Our work</Link>
             <Link to="/mission">Our purpose</Link>
             <Link to="/beyond">
               Beyond by Focsera <ArrowUpRight size={12} />

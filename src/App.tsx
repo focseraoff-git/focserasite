@@ -14,6 +14,7 @@ import './design/interiors.css';
 import CustomCursor from './components/CustomCursor';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
+import Work from './pages/Work';
 const FAQ = React.lazy(() => import('./pages/FAQ'));
 const Download = React.lazy(() => import('./pages/Download'));
 const About = React.lazy(() => import('./pages/About'));
@@ -67,7 +68,7 @@ function AppInner() {
   );
 
   const isBeyond = /^\/(beyond|labs)(\/|$)/.test(location.pathname);
-  const customPages = ['/', '/about', '/mission', '/studios', '/events', '/web', '/marketing', '/pilo', '/interiors'];
+  const customPages = ['/', '/work', '/about', '/mission', '/studios', '/events', '/web', '/marketing', '/pilo', '/interiors'];
   return (
     <div id="top" className={isBeyond ? 'min-h-screen' : `premium-site min-h-screen p-route-${location.pathname.split('/')[1] || 'home'}`}>
       {!isBeyond && <a href="#page-content" className="p-skip-link">Skip to content</a>}
@@ -88,6 +89,7 @@ function AppInner() {
       >
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/work" element={<Work />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/download" element={<Download />} />
           <Route path="/about" element={<About />} />

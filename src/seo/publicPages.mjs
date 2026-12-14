@@ -4,6 +4,7 @@ export const publicPages = {
   '/faq': ['Frequently asked questions | Focsera', 'Find answers about Focsera enquiries, quotations, site visits, payments and booking preparation.'],
   '/': ['Creative services in Hyderabad | Focsera', 'Explore Focsera studios, event planning, interiors, website and app development in Hyderabad. Discuss your requirements and confirm availability before booking.'],
   '/about': ['About Focsera | Creative & professional services', 'Learn about Focsera and its platform connecting customers with creative and professional services.'],
+  '/work': ['Our work | Focsera Portfolio', 'See the services Focsera delivered for each client across branding, websites, social media, event management and photography.'],
   '/contact': ['Contact & support | Focsera', 'Contact Focsera with service enquiries, project requirements and support questions.'],
   '/studios': ['Photography & studio services | Focsera', 'Explore photography and studio services for personal, business and event projects. Confirm deliverables, location and availability with Focsera.'],
   '/media': ['Creators & media services | Focsera', 'Explore creative content, video and media services. Discuss your brief, deliverables and quotation with Focsera.'],

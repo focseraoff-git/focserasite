@@ -69,6 +69,9 @@ export default function Navbar() {
             Services <ChevronDown size={14} />
           </button>
           <Link to="/#packages">Packages</Link>
+          <Link to="/work" aria-current={location.pathname === "/work" ? "page" : undefined}>
+            Our work
+          </Link>
 
           <Link
             to="/about"
@@ -154,6 +157,9 @@ export default function Navbar() {
           id="p-mobile-menu"
           aria-label="Mobile navigation"
         >
+          <Link to="/work" aria-current={location.pathname === "/work" ? "page" : undefined}>
+            Our work <ArrowUpRight size={16} />
+          </Link>
           {serviceVisuals.map((s) => (
             <Link to={s.path} key={s.path}>
               {s.title}
