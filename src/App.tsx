@@ -131,7 +131,7 @@ function AppInner() {
       <ServiceBookingDetails />
       </div>
 
-      {/* Floating Action Button: WhatsApp for Beyond (/beyond & /labs), App Download for all other pages */}
+      {/* Work keeps downloads in the navigation and footer to leave carousel controls clear. */}
       {location.pathname === '/beyond' || location.pathname.startsWith('/beyond') || location.pathname === '/labs' || location.pathname.startsWith('/labs') ? (
         <a
           href="https://wa.me/919515803954?text=Hi%20Focsera!%20I'm%20interested%20in%20Beyond%20by%20Focsera%20education%20programs,%20workshops,%20and%20school%20partnerships."
@@ -150,7 +150,7 @@ function AppInner() {
           </svg>
         </a>
       ) : (
-        !shouldHideLayout && (
+        !shouldHideLayout && location.pathname !== '/work' && (
           <a
             href="https://play.google.com/store/apps/details?id=com.focsera.focsera"
             target="_blank"
