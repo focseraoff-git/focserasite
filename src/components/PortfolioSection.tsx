@@ -1,133 +1,124 @@
-import { useEffect, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { Link } from "react-router-dom";
-import useEmblaCarousel from "embla-carousel-react";
-import AutoScroll from "embla-carousel-auto-scroll";
-import { portfolioProjects } from "../data/portfolio";
-import PortfolioCard from "./PortfolioCard";
+import { useState } from "react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, Sparkles } from "lucide-react";
+import { usePortfolioSlider } from "./usePortfolioSlider";
+import { portfolioProjects, type PortfolioProject } from "../data/portfolio";
+import PortfolioRail from "./PortfolioRail";
+import { ProjectArtwork } from "./PortfolioCard";
+import ProjectViewer from "./ProjectViewer";
 import "../design/portfolio.css";
 
-export default function PortfolioSection() {
-  const [autoScroll] = useState(() => AutoScroll({
-    speed: 0.55,
-    startDelay: 1400,
-    playOnInit: false,
-    stopOnFocusIn: false,
-  }));
-  const [viewportRef, carousel] = useEmblaCarousel({
-    align: "start",
-    loop: true,
-    slidesToScroll: 1,
-    duration: 30,
-    breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
-  }, [autoScroll]);
+const featured = portfolioProjects
+  .filter((project) => project.feature)
+  .sort((a, b) => Number(!!b.website) - Number(!!a.website));
+
+export default function PortfolioSection({ fullPage = false }: { fullPage?: boolean }) {
+  const [selected, setSelected] = useState<PortfolioProject | null>(null);
   const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const { viewport, carousel, active, visible, hoverHandlers, reducedMotion } =
+    usePortfolioSlider(8500, paused || !!selected, setPaused);
 
-  useEffect(() => {
-    if (!carousel) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
-    let dragging = false;
-
-    const syncRotation = () => {
-      if (visible && !paused && !hovered && !focused && !dragging && !reducedMotion.matches && !document.hidden) {
-        autoScroll.play();
-      } else {
-        autoScroll.stop();
-      }
-    };
-    const startDrag = () => {
-      dragging = true;
-      syncRotation();
-    };
-    const endDrag = () => {
-      dragging = false;
-      syncRotation();
-    };
-
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      syncRotation();
-    });
-    observer.observe(carousel.rootNode());
-    carousel.on("pointerDown", startDrag).on("pointerUp", endDrag).on("reInit", syncRotation);
-    reducedMotion.addEventListener("change", syncRotation);
-    document.addEventListener("visibilitychange", syncRotation);
-
-    return () => {
-      observer.disconnect();
-      carousel.off("pointerDown", startDrag).off("pointerUp", endDrag).off("reInit", syncRotation);
-      reducedMotion.removeEventListener("change", syncRotation);
-      document.removeEventListener("visibilitychange", syncRotation);
-      autoScroll.stop();
-    };
-  }, [carousel, autoScroll, paused, hovered, focused]);
-
-  const step = (direction: "previous" | "next") => {
-    if (!carousel) return;
-    const resume = autoScroll.isPlaying();
-    autoScroll.stop();
-    if (direction === "previous") carousel.scrollPrev();
-    else carousel.scrollNext();
-    if (resume) autoScroll.play();
-  };
+  function goTo(index: number) {
+    setPaused(true);
+    carousel?.scrollTo((index + featured.length) % featured.length);
+  }
 
   return (
-    <section id="work" className="work-section" aria-labelledby="work-heading">
+    <section id="work" className="work-section" aria-label="Our work">
+      {fullPage && <h1 className="sr-only">Our work</h1>}
       <div className="p-container">
-        <div className="work-section-header">
-          <div>
-            <p className="work-kicker">Portfolio</p>
-            <h2 id="work-heading">Selected work</h2>
-            <p className="work-intro">See who we worked with and what we delivered, from brand launches to family celebrations.</p>
-          </div>
-          <Link to="/work" className="work-primary-link">
-            View all work <ArrowRight size={19} aria-hidden="true" />
-          </Link>
-        </div>
         <div
-          className="work-carousel"
-          role="group"
-          aria-label="Selected projects"
+          className="work-stage"
+          role="region"
           aria-roledescription="carousel"
-          onFocus={(event) => setFocused(!event.target.closest(".work-carousel-rotation"))}
-          onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
+          aria-label="Featured projects"
+          onFocus={(event) => {
+            if (event.target.matches(":focus-visible")) setPaused(true);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") goTo(active - 1);
+            if (event.key === "ArrowRight") goTo(active + 1);
+          }}
         >
-          <div className="work-carousel-controls">
-            <button
-              type="button"
-              className="work-carousel-rotation"
-              onClick={() => setPaused((value) => !value)}
-              aria-controls="work-carousel-track"
-            >
-              {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
-              {paused ? "Resume scrolling" : "Pause scrolling"}
-            </button>
-            <button type="button" onClick={() => step("previous")} aria-label="Previous project" aria-controls="work-carousel-track">
-              <ChevronLeft size={22} aria-hidden="true" />
-            </button>
-            <button type="button" onClick={() => step("next")} aria-label="Next project" aria-controls="work-carousel-track">
-              <ChevronRight size={22} aria-hidden="true" />
-            </button>
-          </div>
-          <div
-            className="work-carousel-viewport"
-            ref={viewportRef}
-            onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
-            onPointerLeave={(event) => { if (event.pointerType === "mouse") setHovered(false); }}
-          >
-            <div id="work-carousel-track" className="work-carousel-track">
-              {portfolioProjects.map((project) => (
-                <div className="work-slide" key={project.id}>
-                  <PortfolioCard project={project} />
-                </div>
-              ))}
+          <div ref={viewport} {...hoverHandlers}>
+            <div className="work-track" aria-live={paused ? "polite" : "off"}>
+              {featured.map((project, index) => {
+                const reel = project.media?.type === "reel";
+                return (
+                  <div
+                    className="work-slide"
+                    data-project={project.id}
+                    key={project.id}
+                    aria-hidden={active !== index}
+                  >
+                    <button
+                      type="button"
+                      tabIndex={-1}
+                      aria-label={`Open ${project.name}`}
+                      className={`work-feature-art ${reel ? "work-feature-reel" : "work-feature-site"}`}
+                      onClick={() => setSelected(project)}
+                    >
+                      {project.feature?.frames?.map((src) => (
+                        <img className="work-side-frame" key={src} src={src} alt="" loading="lazy" draggable={false} />
+                      ))}
+                      <span className="work-feature-main">
+                        <ProjectArtwork
+                          project={project}
+                          playing={active === index && visible && !reducedMotion && !selected}
+                        />
+                      </span>
+                    </button>
+                    <div className="work-copy">
+                      <span className="work-label"><Sparkles size={16} /> Featured work</span>
+                      <h2>{project.name}</h2>
+                      <p>{project.feature?.description}</p>
+                      <button
+                        type="button"
+                        className="work-action"
+                        tabIndex={index === active ? 0 : -1}
+                        onClick={() => setSelected(project)}
+                      >
+                        {reel ? <><Play size={16} fill="currentColor" /> Watch reel</> :
+                          <>View project <ArrowUpRight size={18} /></>}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
+          <div className="work-pagination">
+            {featured.map((project, index) => (
+              <button
+                key={project.id}
+                type="button"
+                aria-label={`Show ${project.name}`}
+                aria-current={active === index ? "true" : undefined}
+                onClick={() => goTo(index)}
+              />
+            ))}
+            {!reducedMotion && (
+              <button
+                className="work-pause"
+                type="button"
+                aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+                onClick={() => setPaused(!paused)}
+              >
+                {paused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
+              </button>
+            )}
+          </div>
+          <div className="work-controls">
+            <button type="button" aria-label="Previous featured project" onClick={() => goTo(active - 1)}>
+              <ChevronLeft />
+            </button>
+            <button type="button" aria-label="Next featured project" onClick={() => goTo(active + 1)}>
+              <ChevronRight />
+            </button>
+          </div>
         </div>
+        <PortfolioRail fullPage={fullPage} onOpen={setSelected} paused={paused} onPause={setPaused} viewing={!!selected} />
       </div>
+      {selected && <ProjectViewer project={selected} onClose={() => setSelected(null)} />}
     </section>
   );
 }
